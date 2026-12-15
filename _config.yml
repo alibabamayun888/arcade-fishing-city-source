@@ -1,0 +1,27 @@
+# Jekyll 兜底配置：仅在 GitHub Pages 仍以「分支根目录 + Jekyll」方式发布时生效。
+# 推荐做法：Settings -> Pages -> Source 改为 "GitHub Actions"，此时由
+# .github/workflows/pages.yml 直接发布 docs/ 目录（静态、零构建、秒级上线）。
+
+title: "Arcade Fishing City Source"
+description: >-
+  电玩城捕鱼源码：Cocos2d-x 3.16 + JavaScript 客户端、Python 2.7 / PyPy + Twisted 异步服务端、
+  MySQL 5.7 + 21 分片 Redis 存储、3 大独立鱼场与 4 款街机小游戏及 Vue2 + EasyUI 运营后台。
+author: alibabamayun888
+lang: zh_CN
+url: "https://alibabamayun888.github.io"
+baseurl: "/arcade-fishing-city-source"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# docs/ 由 GitHub Actions 单独发布（多语言静态站），不从 Jekyll 构建，
+# 避免同一内容出现 / 与 /docs/ 两套 URL 造成重复内容。
+exclude:
+  - docs
+  - scripts
+  - Profile-README.md
+  - COMMERCIAL-LICENSE.md
+
+# 主题样式已由 docs/assets/css/site.css 提供，根目录页面不依赖默认主题。
+theme: null

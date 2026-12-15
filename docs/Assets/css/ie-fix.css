@@ -1,0 +1,9 @@
+/* 仅供 IE 11 及以下加载（通过条件注释引入） */
+.card { box-shadow: none; }
+.btn { padding-top: 11px; padding-bottom: 11px; }
+img { -ms-interpolation-mode: bicubic; }
+@media (min-width: 700px) {
+  .col.half { width: 49%; }
+  .col.third { width: 32%; }
+  .fact { width: 49%; }
+}

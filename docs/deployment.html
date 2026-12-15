@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>部署与构建指南 · 电玩城捕鱼源码 | Arcade Fishing City</title>
+  <meta name="description" content="电玩城捕鱼源码运行环境与构建清单：Python 2.7 / PyPy 2.5 + Twisted、MySQL 5.7、21 实例 Redis、Android NDK r10e + Ant + JDK 8。">
+  <meta name="keywords" content="捕鱼源码部署, Cocos2d-x Android NDK 编译, Twisted 部署, Redis 分片部署, 捕鱼运营后台上线">
+  <meta name="author" content="alibabamayun888">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://alibabamayun888.github.io/arcade-fishing-city-source/deployment.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://alibabamayun888.github.io/arcade-fishing-city-source/zh-tw/">
+  <link rel="alternate" hreflang="en" href="https://alibabamayun888.github.io/arcade-fishing-city-source/en/">
+  <link rel="alternate" hreflang="x-default" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arcade Fishing City Source">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="部署与构建指南 · 电玩城捕鱼源码 | Arcade Fishing City">
+  <meta property="og:description" content="电玩城捕鱼客户端 Android 构建工具链、Twisted 服务端、MySQL + 21 分片 Redis 部署清单。">
+  <meta property="og:url" content="https://alibabamayun888.github.io/arcade-fishing-city-source/deployment.html">
+  <meta property="og:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="部署与构建指南 · 电玩城捕鱼源码">
+  <meta name="twitter:description" content="Python Twisted + MySQL + Redis 服务端环境与 Android NDK 客户端编译要求。">
+  <meta name="twitter:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261215">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261215">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215">
+  <!--[if lt IE 9]><link rel="stylesheet" href="assets/css/ie-fix.css?v=20261215"><![endif]-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Arcade Fishing City Source",
+      "codeRepository": "https://github.com/alibabamayun888/arcade-fishing-city-source",
+      "url": "https://alibabamayun888.github.io/arcade-fishing-city-source/deployment.html",
+      "programmingLanguage": ["JavaScript", "Python", "C++"],
+      "license": "https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE",
+      "author": {"@type": "Organization", "name": "alibabamayun888"},
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/"},
+        {"@type": "ListItem", "position": 2, "name": "部署与构建", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/deployment.html"}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./">Arcade Fishing City Source<small>电玩城捕鱼源码 · Cocos2d-x + Python Twisted</small></a>
+      <span class="lang"><a href="./">简体中文</a><a href="./zh-tw/">繁體中文</a><a href="./en/">English</a></span>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./">首页</a>
+        <a href="./features.html">功能与能力</a>
+        <a href="./architecture.html">架构与目录</a>
+        <a href="./deployment.html">部署与构建</a>
+        <a href="./faq.html">常见问题</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>部署与构建</span></nav>
+      <section class="hero">
+        <h1>部署与构建指南</h1>
+        <p class="lead">服务端、存储分片、运营后台与客户端 Android 编译环境的依赖要求及上线自检清单。</p>
+      </section>
+
+      <section>
+        <h2>环境依赖矩阵<span class="en">Environment requirements</span></h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>组件</th><th>推荐版本</th><th>用途说明</th></tr></thead>
+            <tbody>
+              <tr><td>服务端运行时</td><td>Python 2.7 / PyPy 2.5 + Twisted</td><td>执行异步游戏服务端主循环与协议编解码</td></tr>
+              <tr><td>关系型数据库</td><td>MySQL 5.7</td><td>账号表、充值订单、金币/钻石流水、留存与日志存储</td></tr>
+              <tr><td>缓存数据库</td><td>Redis（21 实例分片）</td><td>在线席位、房间状态、排行榜与动态调控参数缓存</td></tr>
+              <tr><td>客户端引擎</td><td>Cocos2d-x 3.16 + Cocos Studio 2.1</td><td>JavaScript（SpiderMonkey）逻辑编译与 <code>.csb</code> UI 导出</td></tr>
+              <tr><td>Android 打包</td><td>Android NDK r10e + Ant + JDK 8</td><td>编译 C++ 原生层与生成 Android APK 安装包</td></tr>
+              <tr><td>运营后台</td><td>Python + Twisted + Vue2 + EasyUI</td><td>提供 Web 运营管理接口与前端控制台（原 webmgr）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>标准部署流程概览<span class="en">Deployment workflow</span></h2>
+        <pre><code># 1. 初始化存储层
+#    - 导入 MySQL 5.7 建库与初始化脚本
+#    - 启动并配置 21 个 Redis 分片实例端口及密码策略
+
+# 2. 启动游戏服务端与网关（商业工程内执行）
+#    - 配置数据库连接与 HTTP / TCP 监听端口
+#    - 推荐使用 PyPy 2.5 + Twisted 启动以获得更低延迟
+
+# 3. 启动运营后台 (webmgr)
+#    - 绑定管理员账户权限、确认 Vue2 + EasyUI 静态资源路径
+#    - 验证鱼儿参数与 hotfix 热更接口连通性
+
+# 4. 构建客户端 (Cocos2d-x 3.16 + JS)
+#    - 安装 Android NDK r10e、Apache Ant 与 JDK 8
+#    - 修改客户端网关地址配置后执行编译打包</code></pre>
+        <div class="callout warn">
+          <p><strong>提示：</strong>本开源仓库提供项目展示与文档索引；完整可运行的客户端、Twisted 服务端业务源码与 SQL 初始化脚本包含在商业授权版本中。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>上线前检查清单<span class="en">Production checklist</span></h2>
+        <div class="card">
+          <ul style="list-style:square inside">
+            <li>MySQL 5.7 主从/备份策略就绪，充值与流水表索引已验证。</li>
+            <li>21 个 Redis 分片端口连通且已配置持久化与内存上限告警。</li>
+            <li>服务端 HTTP 登录网关与自定义 TCP 长连接端口已在防火墙正确放行。</li>
+            <li>运营后台默认管理员密码已修改，IP 白名单与操作日志审计已开启。</li>
+            <li>三大渔场（1x / 30x / 300x）与 4 款小游戏初始倍率已校验。</li>
+            <li>遵循目标地区关于网络游戏资质、支付渠道与未成年人保护的合规要求。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col third"><h4>文档导航</h4><ul><li><a href="features.html">功能与能力清单</a></li><li><a href="architecture.html">架构与技术分层</a></li><li><a href="deployment.html">部署与构建指南</a></li><li><a href="faq.html">常见问题解答</a></li></ul></div>
+        <div class="col third"><h4>项目仓库</h4><ul><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source">GitHub 主页</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/issues">问题反馈</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE">MIT License</a></li><li><a href="sitemap.xml">站点地图</a></li></ul></div>
+        <div class="col third"><h4>联系方式</h4><ul><li>Telegram：<a href="https://t.me/alibabama401">@alibabama401</a></li><li>Email：<a href="mailto:ttpoker40@gmail.com">ttpoker40@gmail.com</a></li><li>完整源码与商业授权合作</li></ul></div>
+      </div>
+      <div class="base"><p>© 2026 alibabamayun888 / arcade-fishing-city-source · MIT License</p></div>
+    </div>
+  </footer>
+</body>
+</html>

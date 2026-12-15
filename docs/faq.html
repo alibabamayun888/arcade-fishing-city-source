@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>常见问题 · 电玩城捕鱼源码 | Arcade Fishing City</title>
+  <meta name="description" content="关于电玩城捕鱼源码的常见问题：鱼场与小游戏组成、Cocos2d-x + Python Twisted 技术栈、21 分片 Redis、运营后台调控与商业授权方式。">
+  <meta name="keywords" content="电玩城捕鱼源码FAQ, 捕鱼游戏服务端, Cocos2d-x捕鱼问题, 捕鱼后台win/lose控制, 商业授权">
+  <meta name="author" content="alibabamayun888">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://alibabamayun888.github.io/arcade-fishing-city-source/faq.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://alibabamayun888.github.io/arcade-fishing-city-source/zh-tw/">
+  <link rel="alternate" hreflang="en" href="https://alibabamayun888.github.io/arcade-fishing-city-source/en/">
+  <link rel="alternate" hreflang="x-default" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arcade Fishing City Source">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="常见问题 · 电玩城捕鱼源码 | Arcade Fishing City">
+  <meta property="og:description" content="覆盖鱼场玩法、小游戏、技术架构、环境依赖、后台调控与商业授权的高频问答。">
+  <meta property="og:url" content="https://alibabamayun888.github.io/arcade-fishing-city-source/faq.html">
+  <meta property="og:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="常见问题 · 电玩城捕鱼源码">
+  <meta name="twitter:description" content="覆盖技术选型、Redis 分片、后台数值调节与商业授权的高频问答。">
+  <meta name="twitter:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261215">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261215">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215">
+  <!--[if lt IE 9]><link rel="stylesheet" href="assets/css/ie-fix.css?v=20261215"><![endif]-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Arcade Fishing City Source",
+      "codeRepository": "https://github.com/alibabamayun888/arcade-fishing-city-source",
+      "url": "https://alibabamayun888.github.io/arcade-fishing-city-source/faq.html",
+      "programmingLanguage": ["JavaScript", "Python", "C++"],
+      "license": "https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE",
+      "author": {"@type": "Organization", "name": "alibabamayun888"},
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "项目包含哪些捕鱼鱼场与街机小游戏？",
+          "acceptedAnswer": {"@type": "Answer", "text": "包含新手海滩（1倍炮）、深海巨兽（30倍炮）、幽灵船长（300倍炮）三大独立鱼场，以及大丰收水果机、欢乐小丑、红黑大战、水浒传四款经典街机小游戏。"}
+        },
+        {
+          "@type": "Question",
+          "name": "为什么服务端使用 21 个 Redis 实例分片？",
+          "acceptedAnswer": {"@type": "Answer", "text": "高并发捕鱼房间与小游戏对在线状态、席位锁、排行榜及实时掉落参数有极高读写频率，21 实例分片可有效分散单进程 Redis 瓶颈并隔离不同子系统数据。"}
+        },
+        {
+          "@type": "Question",
+          "name": "运营后台如何实现数值平衡与测试？",
+          "acceptedAnswer": {"@type": "Answer", "text": "管理员可在 Vue2 + EasyUI 后台在线调整鱼种血量与倍率，并可为单个测试玩家配置 win/lose 模式及持续时长，动态调节命中率以验证平衡性。"}
+        },
+        {
+          "@type": "Question",
+          "name": "客户端构建需要什么环境？",
+          "acceptedAnswer": {"@type": "Answer", "text": "客户端基于 Cocos2d-x 3.16 + JavaScript 与 Cocos Studio 2.1，Android 原生构建采用 Android NDK r10e + Apache Ant + JDK 8。"}
+        },
+        {
+          "@type": "Question",
+          "name": "开源部分与商业版本有什么区别？",
+          "acceptedAnswer": {"@type": "Answer", "text": "GitHub 仓库的开源内容与文档遵循 MIT License；完整未加密客户端工程、服务端业务代码、数据库脚本与商业部署支持需通过 Telegram @alibabama401 或邮件 ttpoker40@gmail.com 另行获取。"}
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/"},
+        {"@type": "ListItem", "position": 2, "name": "常见问题", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/faq.html"}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./">Arcade Fishing City Source<small>电玩城捕鱼源码 · Cocos2d-x + Python Twisted</small></a>
+      <span class="lang"><a href="./">简体中文</a><a href="./zh-tw/">繁體中文</a><a href="./en/">English</a></span>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./">首页</a>
+        <a href="./features.html">功能与能力</a>
+        <a href="./architecture.html">架构与目录</a>
+        <a href="./deployment.html">部署与构建</a>
+        <a href="./faq.html">常见问题</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>常见问题</span></nav>
+      <section class="hero">
+        <h1>常见问题</h1>
+        <p class="lead">关于技术架构、鱼场与小游戏功能、Redis 分片、运营后台调控与商业授权的高频问题。</p>
+      </section>
+      <section>
+        <h2>全部问题<span class="en">All questions</span></h2>
+        <div class="faq-item">
+          <h3>项目包含哪些捕鱼鱼场与街机小游戏？</h3>
+          <p>包含新手海滩（1 倍炮）、深海巨兽（30 倍炮）、幽灵船长（300 倍炮）三大独立鱼场，以及经典大丰收（水果机）、欢乐小丑、红黑大战、水浒传四款经典街机小游戏。</p>
+        </div>
+        <div class="faq-item">
+          <h3>为什么服务端使用 21 个 Redis 实例分片？</h3>
+          <p>高并发捕鱼房间与小游戏对在线状态、席位锁、排行榜及实时掉落参数有极高读写频率，21 实例分片可有效分散单进程 Redis 瓶颈并隔离不同子系统数据。</p>
+        </div>
+        <div class="faq-item">
+          <h3>运营后台如何实现数值平衡与测试？</h3>
+          <p>管理员可在 Vue2 + EasyUI 后台在线调整鱼种血量与倍率，并可为单个测试玩家配置 <code>win/lose</code> 模式及持续时长，动态调节命中率以验证平衡性。</p>
+        </div>
+        <div class="faq-item">
+          <h3>客户端构建需要什么环境？</h3>
+          <p>客户端基于 Cocos2d-x 3.16 + JavaScript（SpiderMonkey 绑定）与 Cocos Studio 2.1，Android 原生构建采用 Android NDK r10e + Apache Ant + JDK 8。</p>
+        </div>
+        <div class="faq-item">
+          <h3>开源部分与商业版本有什么区别？</h3>
+          <p>GitHub 仓库的开源内容与文档遵循 MIT License；完整未加密客户端工程、服务端业务代码、数据库脚本与商业部署支持需通过 Telegram <a href="https://t.me/alibabama401">@alibabama401</a> 或邮件 <a href="mailto:ttpoker40@gmail.com">ttpoker40@gmail.com</a> 另行获取。</p>
+        </div>
+      </section>
+      <section>
+        <h2>其他语言版本<span class="en">Other languages</span></h2>
+        <div class="cols">
+          <div class="col third"><div class="card"><h3><a href="./en/faq.html">English FAQ</a></h3><p>English version of the frequently asked questions.</p></div></div>
+          <div class="col third"><div class="card"><h3><a href="./zh-tw/faq.html">繁體中文常見問題</a></h3><p>繁體中文版本的常見問題與說明。</p></div></div>
+          <div class="col third"><div class="card"><h3><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/issues">GitHub Issues</a></h3><p>提交技术问题、功能建议或文档改进意见。</p></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col third"><h4>文档导航</h4><ul><li><a href="features.html">功能与能力清单</a></li><li><a href="architecture.html">架构与技术分层</a></li><li><a href="deployment.html">部署与构建指南</a></li><li><a href="faq.html">常见问题解答</a></li></ul></div>
+        <div class="col third"><h4>项目仓库</h4><ul><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source">GitHub 主页</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/issues">问题反馈</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE">MIT License</a></li><li><a href="sitemap.xml">站点地图</a></li></ul></div>
+        <div class="col third"><h4>联系方式</h4><ul><li>Telegram：<a href="https://t.me/alibabama401">@alibabama401</a></li><li>Email：<a href="mailto:ttpoker40@gmail.com">ttpoker40@gmail.com</a></li><li>完整源码与商业授权合作</li></ul></div>
+      </div>
+      <div class="base"><p>© 2026 alibabamayun888 / arcade-fishing-city-source · MIT License</p></div>
+    </div>
+  </footer>
+</body>
+</html>

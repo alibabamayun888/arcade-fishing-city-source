@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>功能与能力矩阵 · 电玩城捕鱼源码 | Arcade Fishing City</title>
+  <meta name="description" content="电玩城捕鱼源码功能拆解：3 大独立鱼场、4 款街机小游戏（大丰收水果机/欢乐小丑/红黑大战/水浒传）、大厅商业化系统与 Vue2 + EasyUI 运营后台。">
+  <meta name="keywords" content="电玩城捕鱼功能, 街机捕鱼鱼场, 大丰收水果机, 红黑大战, 水浒传街机, 捕鱼运营后台功能, 捕鱼商城VIP月卡">
+  <meta name="author" content="alibabamayun888">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://alibabamayun888.github.io/arcade-fishing-city-source/features.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://alibabamayun888.github.io/arcade-fishing-city-source/zh-tw/">
+  <link rel="alternate" hreflang="en" href="https://alibabamayun888.github.io/arcade-fishing-city-source/en/">
+  <link rel="alternate" hreflang="x-default" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arcade Fishing City Source">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="功能与能力矩阵 · 电玩城捕鱼源码 | Arcade Fishing City">
+  <meta property="og:description" content="3 大独立鱼场、4 款经典街机小游戏、完整大厅社交商城与 Vue2 + EasyUI 运营后台全功能拆解。">
+  <meta property="og:url" content="https://alibabamayun888.github.io/arcade-fishing-city-source/features.html">
+  <meta property="og:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="功能与能力矩阵 · 电玩城捕鱼源码">
+  <meta name="twitter:description" content="3 大独立鱼场、4 款街机小游戏与 Vue2 + EasyUI 运营后台全功能拆解。">
+  <meta name="twitter:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261215">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261215">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215">
+  <!--[if lt IE 9]><link rel="stylesheet" href="assets/css/ie-fix.css?v=20261215"><![endif]-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Arcade Fishing City Source",
+      "codeRepository": "https://github.com/alibabamayun888/arcade-fishing-city-source",
+      "url": "https://alibabamayun888.github.io/arcade-fishing-city-source/features.html",
+      "programmingLanguage": ["JavaScript", "Python", "C++"],
+      "license": "https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE",
+      "author": {"@type": "Organization", "name": "alibabamayun888"},
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/"},
+        {"@type": "ListItem", "position": 2, "name": "功能与能力", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/features.html"}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./">Arcade Fishing City Source<small>电玩城捕鱼源码 · Cocos2d-x + Python Twisted</small></a>
+      <span class="lang"><a href="./">简体中文</a><a href="./zh-tw/">繁體中文</a><a href="./en/">English</a></span>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./">首页</a>
+        <a href="./features.html">功能与能力</a>
+        <a href="./architecture.html">架构与目录</a>
+        <a href="./deployment.html">部署与构建</a>
+        <a href="./faq.html">常见问题</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>功能与能力</span></nav>
+      <section class="hero">
+        <h1>功能与能力矩阵</h1>
+        <p class="lead">完整拆解电玩城捕鱼系统的三大独立渔场、四款街机小游戏、大厅社交商业化模块以及运营后台风控能力。</p>
+      </section>
+
+      <section>
+        <h2>捕鱼玩法与三大渔场<span class="en">Fishing fields &amp; combat</span></h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>模块</th><th>核心特性</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>三大独立鱼场</td><td>新手海滩(1x)、深海巨兽(30x)、幽灵船长(300x)</td><td>按炮台倍率门槛分级，独立房间池与鱼群配置</td></tr>
+              <tr><td>炮台系统</td><td>炮台升级、换炮外观、倍率加减切换</td><td>支持 VIP 专属炮台解锁与钻石升炮激励</td></tr>
+              <tr><td>技能道具</td><td>冰冻、锁定、自动开炮、核弹、激光、号角</td><td>实时改变捕获判定与鱼群状态，支持仓库购买与赠送</td></tr>
+              <tr><td>特殊鱼与事件</td><td>常规鱼群、黄金鱼、年兽、鱼潮阵型、章鱼厨师 BOSS</td><td>高倍爆率事件与全桌实时提示</td></tr>
+              <tr><td>多人同桌互动</td><td>4 人同桌席位同步、新手任务、快捷聊天与表情</td><td>随机掉落钻石与道具，实时推进新手引导</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>4 款经典街机小游戏<span class="en">Arcade mini-games</span></h2>
+        <div class="cols">
+          <div class="col half"><div class="card"><h3>经典大丰收（水果机）</h3><p>支持 8 种经典水果押注、累积彩池、开奖滚动动画与完整历史开奖记录查询。</p></div></div>
+          <div class="col half"><div class="card"><h3>欢乐小丑</h3><p>幸运转盘抽奖与多倍积分加成玩法，快节奏高频互动。</p></div></div>
+          <div class="col half"><div class="card"><h3>红黑大战</h3><p>经典红黑对抗押注玩法，支持实时奖池累积与开奖结算。</p></div></div>
+          <div class="col half"><div class="card"><h3>水浒传</h3><p>水浒主题连线街机玩法，独立数值概率配置并接入后台输赢监控。</p></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>大厅系统与商业化闭环<span class="en">Lobby &amp; monetization</span></h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>系统</th><th>功能明细</th></tr></thead>
+            <tbody>
+              <tr><td>登录与协议</td><td>游客登录、账号密码登录、用户协议校验</td></tr>
+              <tr><td>充值与月卡</td><td>金币 7 档购买、钻石 8 档购买、6 元 10 倍首充礼包、28 元贵族月卡、VIP 特权体系</td></tr>
+              <tr><td>兑奖商城</td><td>捕鱼勋章兑换话费卡、京东卡等实物或虚拟卡密</td></tr>
+              <tr><td>任务与签到</td><td>每日签到、本月签到日历、新手任务、每日任务、成长任务</td></tr>
+              <tr><td>榜单与背包</td><td>财富榜 / 经验榜 / 魅力榜；仓库道具管理与好友赠送</td></tr>
+              <tr><td>社交与活动</td><td>好友列表、申请消息、一键点赞、邀请奖励、土豪发红包、成长大礼包、跑马灯与公告</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>运营后台能力（Vue2 + EasyUI）<span class="en">Operations dashboard</span></h2>
+        <div class="cols">
+          <div class="col third"><div class="card"><h3>实时数据看板</h3><p>展示当前在线、注册用户、今日新增、金币/钻石总量、充值笔数总额与平台总输赢，每 15 秒自动刷新。</p></div></div>
+          <div class="col third"><div class="card"><h3>留存与付费分析</h3><p>自动统计次日、3 日、7 日、15 日留存率，并支持逐笔充值订单查询与对账。</p></div></div>
+          <div class="col third"><div class="card"><h3>鱼儿参数调节</h3><p>支持在后台直接调整各鱼种血量与倍率参数，即时作用于游戏渔场。</p></div></div>
+          <div class="col third"><div class="card"><h3>单玩家输赢控制</h3><p>支持针对指定玩家设置 win / lose 模式及生效时长，动态调节命中率用于测试与平衡。</p></div></div>
+          <div class="col third"><div class="card"><h3>用户资产调节</h3><p>快速搜索玩家账号并手动增减金币、钻石，方便 QA 测试与客服补偿。</p></div></div>
+          <div class="col third"><div class="card"><h3>权限日志与热更</h3><p>完善的多管理员角色权限区分、全操作留痕日志、运行日志查看及 hotfix 在线热更（原 webmgr）。</p></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col third"><h4>文档导航</h4><ul><li><a href="features.html">功能与能力清单</a></li><li><a href="architecture.html">架构与技术分层</a></li><li><a href="deployment.html">部署与构建指南</a></li><li><a href="faq.html">常见问题解答</a></li></ul></div>
+        <div class="col third"><h4>项目仓库</h4><ul><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source">GitHub 主页</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/issues">问题反馈</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE">MIT License</a></li><li><a href="sitemap.xml">站点地图</a></li></ul></div>
+        <div class="col third"><h4>联系方式</h4><ul><li>Telegram：<a href="https://t.me/alibabama401">@alibabama401</a></li><li>Email：<a href="mailto:ttpoker40@gmail.com">ttpoker40@gmail.com</a></li><li>完整源码与商业授权合作</li></ul></div>
+      </div>
+      <div class="base"><p>© 2026 alibabamayun888 / arcade-fishing-city-source · MIT License</p></div>
+    </div>
+  </footer>
+</body>
+</html>

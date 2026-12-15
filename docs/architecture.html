@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>架构与目录结构 · 电玩城捕鱼源码 | Arcade Fishing City</title>
+  <meta name="description" content="电玩城捕鱼系统架构：Cocos2d-x 3.16 + SpiderMonkey JS 客户端、HTTP 与自定义 TCP 长连接、Python Twisted 异步服务端及 21 分片 Redis。">
+  <meta name="keywords" content="捕鱼游戏架构, Cocos2d-x JS 绑定, Python Twisted 游戏服务器, Redis 分片架构, 电玩城系统目录">
+  <meta name="author" content="alibabamayun888">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://alibabamayun888.github.io/arcade-fishing-city-source/architecture.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://alibabamayun888.github.io/arcade-fishing-city-source/zh-tw/">
+  <link rel="alternate" hreflang="en" href="https://alibabamayun888.github.io/arcade-fishing-city-source/en/">
+  <link rel="alternate" hreflang="x-default" href="https://alibabamayun888.github.io/arcade-fishing-city-source/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arcade Fishing City Source">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="架构与目录结构 · 电玩城捕鱼源码 | Arcade Fishing City">
+  <meta property="og:description" content="Cocos2d-x 3.16 + JS 客户端、Twisted 异步服务端、21 实例 Redis 分片与 Vue2 运营后台架构详解。">
+  <meta property="og:url" content="https://alibabamayun888.github.io/arcade-fishing-city-source/architecture.html">
+  <meta property="og:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="架构与目录结构 · 电玩城捕鱼源码">
+  <meta name="twitter:description" content="Cocos2d-x + Python Twisted + 21 分片 Redis 系统分层与通信流向。">
+  <meta name="twitter:image" content="https://alibabamayun888.github.io/arcade-fishing-city-source/assets/img/og-cover.jpg">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261215">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261215">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215">
+  <!--[if lt IE 9]><link rel="stylesheet" href="assets/css/ie-fix.css?v=20261215"><![endif]-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Arcade Fishing City Source",
+      "codeRepository": "https://github.com/alibabamayun888/arcade-fishing-city-source",
+      "url": "https://alibabamayun888.github.io/arcade-fishing-city-source/architecture.html",
+      "programmingLanguage": ["JavaScript", "Python", "C++"],
+      "license": "https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE",
+      "author": {"@type": "Organization", "name": "alibabamayun888"},
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/"},
+        {"@type": "ListItem", "position": 2, "name": "架构与目录", "item": "https://alibabamayun888.github.io/arcade-fishing-city-source/architecture.html"}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./">Arcade Fishing City Source<small>电玩城捕鱼源码 · Cocos2d-x + Python Twisted</small></a>
+      <span class="lang"><a href="./">简体中文</a><a href="./zh-tw/">繁體中文</a><a href="./en/">English</a></span>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./">首页</a>
+        <a href="./features.html">功能与能力</a>
+        <a href="./architecture.html">架构与目录</a>
+        <a href="./deployment.html">部署与构建</a>
+        <a href="./faq.html">常见问题</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>架构与目录</span></nav>
+      <section class="hero">
+        <h1>架构与目录结构</h1>
+        <p class="lead">前后端解耦、HTTP 网关与 TCP 长连接分离、21 实例 Redis 分片与 MySQL 持久化协同的实时街机捕鱼服务端架构。</p>
+      </section>
+
+      <section>
+        <h2>系统架构全景图<span class="en">Architecture diagram</span></h2>
+        <div class="diagram">
+          <img src="assets/img/architecture-flow.png" alt="电玩城捕鱼系统技术架构图：Cocos2d-x 客户端、HTTP/TCP 协议层、Twisted 服务端、Redis 21 分片与 MySQL、Vue2 运营后台" width="1200" height="560" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <h2>技术分层职责<span class="en">System layers</span></h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>层次</th><th>技术组件</th><th>核心职责</th></tr></thead>
+            <tbody>
+              <tr><td>表现层（Client）</td><td>Cocos2d-x 3.16 + JavaScript（SpiderMonkey）+ Cocos Studio 2.1</td><td>渔场场景渲染、鱼群游动路径、炮台特效、<code>.csb</code> 大厅与活动界面</td></tr>
+              <tr><td>通信接入层</td><td>HTTP 网关 + 自定义 TCP 长连接</td><td>HTTP 处理登录、公告、商城与热更；TCP 承担高频开炮、命中结算与小游戏同步</td></tr>
+              <tr><td>业务服务层</td><td>Python 2.7 / PyPy 2.5 + Twisted</td><td>异步事件循环、3 大渔场房间实例、4 款街机小游戏逻辑与心跳重连</td></tr>
+              <tr><td>高速缓存层</td><td>Redis（21 个实例分片）</td><td>按业务与用户维度的分片缓存，承担在线席位、排行榜、红包与实时命中率参数</td></tr>
+              <tr><td>持久化层</td><td>MySQL 5.7</td><td>账号档案、金币/钻石变更流水、充值订单、留存统计与管理员操作日志</td></tr>
+              <tr><td>运营管理层</td><td>Python + Twisted + Vue2 + EasyUI（原 webmgr）</td><td>实时看板、鱼儿参数调整、单玩家 win/lose 控制与 hotfix 热更下发</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>一次实时捕鱼与后台调控的典型流向<span class="en">Runtime message flow</span></h2>
+        <ol class="card" style="list-style:decimal inside">
+          <li>客户端通过 HTTP 网关完成游客或账号登录，拉取服务器地址、公告、活动及商城档位信息。</li>
+          <li>进入新手海滩 / 深海巨兽 / 幽灵船长后，客户端建立自定义 TCP 长连接并加入 4 人同桌席位。</li>
+          <li>服务端 Twisted 主循环定时广播鱼群路径、鱼潮阵型与 BOSS 事件，接收玩家开炮与技能指令并实时判定掉落。</li>
+          <li>运营人员在 Vue2 + EasyUI 后台调整鱼种倍率或单玩家 <code>win/lose</code> 时长后，参数写入缓存层并实时生效于房间结算。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>仓库目录结构<span class="en">Repository layout</span></h2>
+        <pre><code>arcade-fishing-city-source/
+├── .github/
+│   ├── assets/social-preview.png      # GitHub 仓库社交分享大图 (1280×640)
+│   └── workflows/
+│       ├── ci.yml                     # 基础文件与 SEO 校验 CI
+│       └── pages.yml                  # GitHub Pages 自动部署流程
+├── docs/                              # 多语言静态文档站 (GitHub Pages)
+│   ├── index.html                     # 简体中文首页
+│   ├── features.html                  # 功能与能力矩阵
+│   ├── architecture.html              # 架构与目录说明
+│   ├── deployment.html                # 部署与构建清单
+│   ├── faq.html                       # 常见问题解答
+│   ├── en/                            # English Pages
+│   ├── zh-tw/                         # 繁體中文頁面
+│   ├── assets/                        # 站点 CSS、SVG/PNG 图标、OG 封面与架构图
+│   ├── Assets/screenshots/            # 12 张游戏与运营后台实机截图
+│   ├── robots.txt                     # 搜索引擎抓取规则
+│   └── sitemap.xml                    # 多语言站点地图
+├── scripts/check-seo.py               # SEO 合规与链接一致性自检脚本
+├── README.md / README.zh-TW.md / README.en.md
+├── LICENSE / COMMERCIAL-LICENSE.md / _config.yml</code></pre>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col third"><h4>文档导航</h4><ul><li><a href="features.html">功能与能力清单</a></li><li><a href="architecture.html">架构与技术分层</a></li><li><a href="deployment.html">部署与构建指南</a></li><li><a href="faq.html">常见问题解答</a></li></ul></div>
+        <div class="col third"><h4>项目仓库</h4><ul><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source">GitHub 主页</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/issues">问题反馈</a></li><li><a href="https://github.com/alibabamayun888/arcade-fishing-city-source/blob/main/LICENSE">MIT License</a></li><li><a href="sitemap.xml">站点地图</a></li></ul></div>
+        <div class="col third"><h4>联系方式</h4><ul><li>Telegram：<a href="https://t.me/alibabama401">@alibabama401</a></li><li>Email：<a href="mailto:ttpoker40@gmail.com">ttpoker40@gmail.com</a></li><li>完整源码与商业授权合作</li></ul></div>
+      </div>
+      <div class="base"><p>© 2026 alibabamayun888 / arcade-fishing-city-source · MIT License</p></div>
+    </div>
+  </footer>
+</body>
+</html>
