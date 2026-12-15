@@ -78,23 +78,23 @@
 
 <table>
   <tr>
-    <td><img src="docs/assets/screenshots/1111.png" alt="捕鱼电玩城渔场选择界面" width="380"><br/><sub>游戏主大厅</sub></td>
-    <td><img src="docs/assets/screenshots/44445.png" alt="捕鱼电玩城小游戏界面" width="380"><br/><sub>多个小游戏</sub></td>
+    <td><img src="docs/Assets/screenshots/1111.png" alt="捕鱼电玩城渔场选择界面" width="380"><br/><sub>游戏主大厅</sub></td>
+    <td><img src="docs/Assets/screenshots/44445.png" alt="捕鱼电玩城小游戏界面" width="380"><br/><sub>多个小游戏</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/assets/screenshots/2222.png" alt="大厅活动页面" width="380"><br/><sub>活动</sub></td>
-    <td><img src="docs/assets/screenshots/6666" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+    <td><img src="docs/Assets/screenshots/2222.png" alt="大厅活动页面" width="380"><br/><sub>活动</sub></td>
+    <td><img src="docs/Assets/screenshots/6666" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/assets/screenshots/101010.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
-    <td><img src="docs/assets/screenshots/463643.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+    <td><img src="docs/Assets/screenshots/101010.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+    <td><img src="docs/Assets/screenshots/463643.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/assets/screenshots/99999.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
-    <td><img src="docs/assets/screenshots/1111111.png" alt="运营后台界面" width="380"><br/><sub>运营后台界面</sub></td>
+    <td><img src="docs/Assets/screenshots/99999.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+    <td><img src="docs/Assets/screenshots/1111111.png" alt="运营后台界面" width="380"><br/><sub>运营后台界面</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="docs/assets/screenshots/3333.png" alt="捕鱼仓库" width="460"><br/><sub>捕鱼仓库</sub></td>
+    <td colspan="2" align="center"><img src="docs/Assets/screenshots/3333.png" alt="捕鱼仓库" width="460"><br/><sub>捕鱼仓库</sub></td>
   </tr>
 </table>
 
