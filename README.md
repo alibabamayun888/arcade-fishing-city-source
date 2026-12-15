@@ -71,3 +71,44 @@
 | 通信 | HTTP（登录/网关）+ 自定义 TCP 长连接（游戏） |
 | 后台 | Python + Twisted + Vue2 + EasyUI |
 | 构建 | Android NDK r10e + Ant + JDK 8 |
+
+---
+
+## 📱 产品截图预览
+
+<table>
+  <tr>
+    <td><img src="docs/assets/screenshots/1111.png" alt="捕鱼电玩城渔场选择界面" width="380"><br/><sub>游戏主大厅</sub></td>
+    <td><img src="docs/assets/screenshots/44445.png" alt="捕鱼电玩城小游戏界面" width="380"><br/><sub>多个小游戏</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screenshots/2222.png" alt="大厅活动页面" width="380"><br/><sub>活动</sub></td>
+    <td><img src="docs/assets/screenshots/6666" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screenshots/101010.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+    <td><img src="docs/assets/screenshots/463643.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screenshots/99999.png" alt="捕鱼打斗页面" width="380"><br/><sub>捕鱼打斗页面</sub></td>
+    <td><img src="docs/assets/screenshots/1111111.png" alt="运营后台界面" width="380"><br/><sub>运营后台界面</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/assets/screenshots/3333.png" alt="捕鱼仓库" width="460"><br/><sub>捕鱼仓库</sub></td>
+  </tr>
+</table>
+
+## 联系方式与商业合作
+
+
+- Telegram：[@alibabama401](https://t.me/alibabama401)
+- Email：<ttpoker40@gmail.com>
+- GitHub：[@alibabamayun888](https://github.com/alibabamayun888)
+
+---
+
+## 许可与合规
+
+本仓库开源部分代码以 [MIT License](LICENSE) 发布，可自由用于学习、研究与二次开发；完整商业工程见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。商业部署前请自行确认所在地区关于网络游戏版号、虚拟货币兑换、支付结算与未成年人防沉迷的合规要求。
+
+---
